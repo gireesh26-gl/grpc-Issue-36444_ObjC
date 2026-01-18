@@ -69,16 +69,16 @@ Pod::Spec.new do |s|
   # Run protoc with the Objective-C and gRPC plugins to generate protocol messages and gRPC clients.
   # You can run this command manually if you later change your protos and need to regenerate.
   # Alternatively, you can advance the version of this podspec and run `pod update`.
-  s.prepare_command = <<-CMD
-    mkdir -p #{dir}
-    #{protoc} \
-        --plugin=protoc-gen-grpc=#{plugin} \
-        --objc_out=#{dir} \
-        --grpc_out=#{dir} \
-        -I #{src} \
-        -I #{protoc_dir} \
-        #{src}/*.proto
-  CMD
+s.prepare_command = <<-CMD
+  mkdir -p "#{dir}"
+  "#{protoc}" \
+      --plugin=protoc-gen-grpc="#{plugin}" \
+      --objc_out="#{dir}" \
+      --grpc_out="#{dir}" \
+      -I "#{src}" \
+      -I "#{protoc_dir}" \
+      "#{src}"/*.proto
+CMD
 
   # The --objc_out plugin generates a pair of .pbobjc.h/.pbobjc.m files for each .proto file.
   s.subspec 'Messages' do |ms|
